@@ -15,7 +15,6 @@
       size = 12;
     };
     settings = {
-      background = "#000000";
       wheel_scroll_min_lines = 1;
       window_padding_width = 4;
       confirm_os_window_close = 0;
@@ -53,8 +52,6 @@
         map shift+insert        paste_from_selection
 
         # Scrolling
-        map ctrl+shift+up        scroll_line_up
-        map ctrl+shift+down      scroll_line_down
         map ctrl+shift+k         scroll_line_up
         map ctrl+shift+j         scroll_line_down
         map ctrl+shift+page_up   scroll_page_up
@@ -214,8 +211,8 @@
             set -euo pipefail
 
             # Defaults
-            SOURCE_DIR="$HOME/Pictures/Wallpapers"
-            LINK_PATH="$HOME/Pictures/current_image"
+            SOURCE_DIR="$HOME/Pictures/wallpapers"
+            LINK_PATH="$HOME/Pictures/current_image_kitty"
             CONFIG_FILE="$HOME/.config/kitty/kitty-bg.conf"
             LAUNCH=1
             FOREGROUND=0
@@ -240,7 +237,7 @@
       Defaults: Launches kitty in the background with ~/.config/kitty/kitty-bg.conf
 
       Options:
-        -s, --source DIR   Source directory of images (default: ~/Pictures/Wallpapers)
+        -s, --source DIR   Source directory of images (default: ~/Pictures/wallpapers)
         -l, --link PATH    Symlink path (default: ~/Pictures/current_image_kitty)
             --no-launch    Only update symlink; do not launch kitty
             --foreground   Run kitty in the foreground (default is background)

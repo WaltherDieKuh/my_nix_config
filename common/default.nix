@@ -1,15 +1,9 @@
 {
   pkgs,
-  lib,
   inputs,
   outputs,
-  config,
-  isDesktop ? false,
-  isLaptop ? false,
   ...
-}: let
-  system = pkgs.stdenv.hostPlatform.system;
-in {
+}: {
   imports = [
     ./greetd.nix
     inputs.chaotic.nixosModules.default
@@ -18,6 +12,7 @@ in {
   hardware.bluetooth.powerOnBoot = true;
   # Sound and Services
   services = {
+    resolved.enable = true;
     blueman.enable = true;
     gvfs.enable = true;
     pipewire = {
@@ -38,13 +33,16 @@ in {
     };
   };
 
+  # PAM-Service für swaylock. Ohne diesen Eintrag existiert /etc/pam.d/swaylock
+  # nicht, pam_start schlägt fehl und swaylock kann nie entsperren.
+  security.pam.services.swaylock = {};
+
   networking = {
     firewall = rec {
       # Wir öffnen Port 5353 (UDP) für mDNS (Spotify Connect Discovery / Zeroconf)
       # und TCP/UDP 5000 explizit für den spotifyd Daemon
       allowedTCPPorts = [
         5000
-        25565
       ];
       allowedUDPPorts = [
         5353
@@ -106,12 +104,7 @@ in {
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = {
-      inherit
-        isDesktop
-        isLaptop
-        inputs
-        outputs
-        ;
+      inherit inputs outputs;
     };
     backupFileExtension = "backup";
     users.willi = {
@@ -147,7 +140,6 @@ in {
     "quiet"
     "splash"
   ];
-  boot.initrd.availableKernelModules = lib.mkBefore ["i915"];
 
   programs.fish = {
     enable = true;
@@ -164,6 +156,7 @@ in {
       "video"
       "audio"
       "input"
+      "netbird-wt0"
     ];
     shell = pkgs.fish;
   };
@@ -224,9 +217,6 @@ in {
       ];
     })
   ];
-  networking.hosts = {
-    "127.0.0.1" = ["localhost"];
-  };
   programs.steam = {
     enable = true;
     protontricks.enable = true;

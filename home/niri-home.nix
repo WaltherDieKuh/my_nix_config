@@ -1,7 +1,4 @@
 {
-  config,
-  pkgs,
-  lib,
   ...
 }: {
   # Niri user config (moved out of willi.nix to keep it tidy)
@@ -42,8 +39,13 @@
       backdrop-color "#000000"
     }
 
-    spawn-at-startup "waybar"
-    spawn-at-startup "bash" "-c" "$HOME/.config/niri/scripts/set_random_wallpaper.sh"
+    // Dux Shell soll die doppelten Tray-Icons von nm-applet/blueman/pasystray ausblenden
+    // (DMS bringt eigene WLAN-/Bluetooth-/Audio-Anzeigen mit)
+    environment {
+      DMS_HIDE_TRAYIDS "nm-applet,blueman,pasystray"
+    }
+
+    spawn-at-startup "dms" "run"
     spawn-at-startup "nextcloud" "--background"
     spawn-at-startup "xwayland-satellite"
 
@@ -57,11 +59,6 @@
       open-floating true
     }
 
-    window-rule {
-      match app-id="kitty"
-      default-window-height { proportion 0.5; }
-    }
-
     binds {
       Mod+T { spawn "kitty"; }
       Mod+Shift+T { spawn "bash" "-c" "target_id=$(niri msg -j focused-window | cut -d: -f2 | cut -d, -f1); kitty & sleep 0.22; niri msg action focus-window --id $target_id; niri msg action consume-window-into-column"; }
@@ -71,6 +68,8 @@
       Mod+Space { spawn "rofi" "-show" "drun"; }
       Mod+F { spawn "firefox"; }
       Mod+D { spawn "emote"; }
+      Mod+W { spawn "dms" "ipc" "call" "wallpaper" "next"; }
+      Mod+Shift+W { spawn "dms" "ipc" "call" "wallpaper" "prev"; }
       Mod+Return { maximize-column; }
       Mod+Shift+Return { consume-window-into-column; }
 
@@ -78,12 +77,19 @@
 
       Mod+H { focus-column-left; }
       Mod+L { focus-column-right; }
-      Mod+K { focus-window-up; }
-      Mod+J { focus-window-down; }
+      Mod+K { focus-workspace-up; }
+      Mod+J { focus-workspace-down; }
       Mod+left { focus-column-left; }
       Mod+right { focus-column-right; }
-      Mod+up { focus-window-up; }
-      Mod+down { focus-window-down; }
+      Mod+up { focus-workspace-up; }
+      Mod+down { focus-workspace-down; }
+
+      Mod+Shift+K { focus-window-up; }
+      Mod+Shift+J { focus-window-down; }
+      Mod+Shift+up { focus-window-up; }
+      Mod+Shift+down { focus-window-down; }
+
+      Mod+Shift+L { spawn "swaylock" "-f" "-c" "000000" "--indicator-idle-visible"; }
 
       Mod+1 { focus-workspace 1; }
       Mod+2 { focus-workspace 2; }

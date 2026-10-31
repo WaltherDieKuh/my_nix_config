@@ -1,3 +1,6 @@
+# Aktuell NICHT importiert (siehe hosts/serverHome/serverHome.nix).
+# Vor dem Aktivieren muss /mnt/backup zuverlässig gemountet sein.
+# Checkliste: docs/backups.md
 { config, pkgs, ... }:
 
 {

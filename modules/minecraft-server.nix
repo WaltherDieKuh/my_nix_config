@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-  # Java 21 & das Helper-Skript installieren
+  # Java, screen und das Helper-Skript installieren
   environment.systemPackages = with pkgs; [
     jdk25_headless
     screen
@@ -43,8 +43,7 @@ EOF
     '')
   ];
 
-  # Optional: Erstellt den Basis-Ordner schon beim System-Build mit passenden Rechten
-  systemd.tmpfiles.rules = [
-    "d /srv/minecraft 0755 root root -"
-  ];
+  # Der Server läuft standardmäßig auf Port 25565.
+  # Das Modul wird nur auf dem Server-Host importiert.
+  networking.firewall.allowedTCPPorts = [ 25565 ];
 }

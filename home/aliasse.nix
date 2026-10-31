@@ -1,7 +1,5 @@
 # home-manager/aliases.nix
 {
-  pkgs,
-  config,
   ...
 }: {
   # Definiert Aliase für alle Shells, die Home-Manager verwaltet (z.B. bash, zsh)

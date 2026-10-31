@@ -176,8 +176,6 @@
 
       # Auto-start applications
       exec-once = [
-        "waybar"
-        "$HOME/.config/niri/scripts/set_random_wallpaper.sh"
         "nextcloud --background"
       ];
     };

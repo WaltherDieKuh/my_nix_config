@@ -30,7 +30,7 @@
   # ===== Nextcloud Service =====
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
 
     maxUploadSize = "10G";
     
@@ -55,11 +55,11 @@
       dbuser = "nextcloud";
       dbhost = "/run/postgresql"; # Empfohlen über Unix-Socket
 
-      # Admin User Setup
-      adminuser = "admin";
-      # Das Passwort liest NixOS aus einer lokalen Datei, statt sie im Nix #Store abzulegen.
-      # Bitte manuell erstellen VOR dem ersten Setup (siehe Anleitung am #Ende).
-      adminpassFile = "/var/secrets/nextcloud-admin-pass";
+      # Admin-User wird nicht mehr über NixOS angelegt. Bei einer bestehenden
+      # Instanz bleibt der vorhandene Admin erhalten. Bei einer Neuinstallation
+      # nach dem ersten Start einmalig:
+      #   sudo nextcloud-occ user:add admin
+      #   sudo nextcloud-occ group:adduser admin admin
     };
     
     # Der VPS über Tailscale dient als vertrauenswürdiger Proxy

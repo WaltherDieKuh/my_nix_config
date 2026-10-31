@@ -11,8 +11,9 @@
       # Die URL, unter der Vaultwarden erreichbar sein wird
       DOMAIN = "https://vault.wolke.id";
       
-      # Sicherheit: Registrierungen nach dem Erstellen des ersten Accounts #deaktivieren!
-      SIGNUPS_ALLOWED = true; 
+      # Registrierungen sind deaktiviert. Neue Accounts nur bewusst über
+      # die Admin-Oberfläche/Invite-Funktion anlegen.
+      SIGNUPS_ALLOWED = false;
       
       # Interner Port, auf dem die App lauscht
       ROCKET_PORT = 8222;

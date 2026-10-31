@@ -6,6 +6,8 @@
     ../../modules/adguard.nix
     ../../modules/vaultwarden.nix
     ../../modules/nextcloud.nix
+    # Backups aktuell deaktiviert, weil noch keine Backup-Platte vorhanden ist.
+    # Siehe docs/backups.md für die Aktivierungs-Checkliste.
     #../../modules/backup.nix
     ../../modules/minecraft-server.nix
   ];
@@ -48,10 +50,10 @@
   boot.kernelParams = [ "consoleblank=60" ];
 
   # Verhindert, dass der Laptop beim Zuklappen in den Sleep geht
-  services.logind = {
-    lidSwitch = "ignore";
-    lidSwitchExternalPower = "ignore";
-    lidSwitchDocked = "ignore";
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
   };
 
   services.upower.enable = true;
@@ -103,7 +105,7 @@
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD61iQwFwpiyzfB0NaDH7dLyQfdl8hjiefy5udw20xW willi@WillisPC"    
       ];
   };
-  users.users.nginx.extraGroups = [ "acme" "nextcloud" ];
+  users.users.nginx.extraGroups = [ "nextcloud" ];
 
   # Erlaube dem User "server" sudo ohne Passwort (Optional, aber oft bei Servern gewünscht)
   security.sudo.wheelNeedsPassword = false;
@@ -118,7 +120,6 @@
     vim
     nano
     powertop
-    upower
     tmux       # Nützlich, um Prozesse auch nach SSH-Disconnect am Leben zu halten
     apacheHttpd # Stellt das htpasswd-Tool zur Verfügung
   ];
@@ -240,7 +241,7 @@
     };
   };
 
-  # 2. Die Zeitschaltuhr (Läuft jede Minute)
+  # 2. Die Zeitschaltuhr (stündlich)
   systemd.timers.portfolio-image-sync = {
     description = "Timer for Portfolio Image Sync";
     wantedBy = [ "timers.target" ];

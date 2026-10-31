@@ -1,8 +1,5 @@
 {
-  inputs,
   pkgs,
-  lib,
-  isHome ? false,
   ...
 }: {
   stylix = {
@@ -26,7 +23,7 @@
 
       sizes = {
         applications = 10;
-        desktop = 12; # Erhöht für bessere Lesbarkeit in der Waybar
+        desktop = 12; # Erhöht für bessere Lesbarkeit der Desktop-Oberfläche
         popups = 10;
         terminal = 10;
       };
@@ -38,10 +35,8 @@
       size = 24;
     };
     targets.gtk.enable = true; # Stellt sicher, dass das Cursor-Theme für GTK-Apps gesetzt wird
-    targets.hyprland.enable = false;
     targets.vscode.enable = false;
-    targets.waybar.enable = false;
-    targets.kitty.enable = false;
+    targets.kitty.enable = false; # Kitty hat ein eigenes Catppuccin-Theme
     targets.firefox.profileNames = ["willi"];
   };
 }

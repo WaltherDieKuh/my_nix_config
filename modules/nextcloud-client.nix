@@ -20,12 +20,12 @@
   # zu speichern, erstellen wir die Config-Datei beim Start, statt einen
   # read-only Symlink in den Nix-Store (xdg.configFile) zu setzen.
   home.activation.setupNextcloudSession = config.lib.dag.entryAfter ["writeBoundary"] ''
-    mkdir -p /home/willi/.config/Nextcloud
+    mkdir -p ${config.home.homeDirectory}/.config/Nextcloud
     
     # Erstelle die Datei nur neu, falls sie noch nicht existiert, um
     # Logins/Tokens nicht bei jedem Switch zu überschreiben.
-    if [ ! -f /home/willi/.config/Nextcloud/nextcloud.cfg ]; then
-      cat > /home/willi/.config/Nextcloud/nextcloud.cfg << 'EOF'
+    if [ ! -f ${config.home.homeDirectory}/.config/Nextcloud/nextcloud.cfg ]; then
+      cat > ${config.home.homeDirectory}/.config/Nextcloud/nextcloud.cfg << 'EOF'
 [General]
 clientVersion=3.12.0
 
@@ -35,17 +35,17 @@ clientVersion=3.12.0
 0\Accounts\url=https://nextcloud.mk-2-home-server.duckdns.org
 0\Accounts\webflow_user=wilhelm.woelkner@gmail.com
 # Standard-Sync Verzeichnis konfigurieren
-0\Folders\1\localPath=/home/willi/Meine_Dateien/
+0\Folders\1\localPath=${config.home.homeDirectory}/Meine_Dateien/
 0\Folders\1\targetPath=/Meine_Dateien
 0\Folders\1\paused=false
 version=2
 EOF
-      chmod 600 /home/willi/.config/Nextcloud/nextcloud.cfg
+      chmod 600 ${config.home.homeDirectory}/.config/Nextcloud/nextcloud.cfg
     fi
   '';
 
   # Erstelle das lokale Verzeichnis, falls es nicht existiert
   home.activation.createNextcloudDir = config.lib.dag.entryAfter ["writeBoundary"] ''
-    $DRY_RUN_CMD mkdir -p /home/willi/Meine_Dateien
+    $DRY_RUN_CMD mkdir -p ${config.home.homeDirectory}/Meine_Dateien
   '';
 }

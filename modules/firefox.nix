@@ -5,6 +5,9 @@
 }: {
   programs.firefox = {
     enable = true;
+    # Home-Manager 26.05 hat den Default auf XDG umgestellt. Bewusst beim
+    # alten Pfad bleiben, damit das bestehende Profil weiterverwendet wird.
+    configPath = ".mozilla/firefox";
     profiles.willi = {
       isDefault = true;
       search = {
