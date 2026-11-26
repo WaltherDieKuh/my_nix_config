@@ -16,7 +16,15 @@ Danach die neue Datei nach `hosts/PC/hardware-configuration.nix` übernehmen. **
 
 Die NVIDIA-spezifischen Einstellungen wurden bereits aus der Datei entfernt, weil der neue PC eine AMD-GPU bekommt. `hardware.graphics` (inkl. `enable32Bit` für Steam/Proton) und `hardware.amdgpu.initrd.enable` stehen in `hosts/PC/homePC.nix`, damit sie beim Überschreiben der Hardware-Datei erhalten bleiben.
 
-Swap: Falls keine Swap-Partition mehr angelegt wird, `zramSwap.enable = true;` in `homePC.nix` ergänzen.
+Swap: Es wird **keine** Swap-Partition angelegt; `homePC.nix` aktiviert `zramSwap`. Falls `nixos-generate-config` trotzdem `swapDevices` erzeugt, entfernen.
+
+CachyOS-Kernel: Kommt über `common/default.nix` (`linuxPackages_cachyos` aus chaotic-nyx). Das Live-System kennt den Chaotic-Cache noch nicht, deshalb bei `nixos-install` den Cache mitgeben – sonst wird der Kernel lokal kompiliert:
+
+```bash
+sudo nixos-install --flake .#homePC \
+  --option extra-substituters https://nyx-cache.chaotic.cx/ \
+  --option extra-trusted-public-keys "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+```
 
 Installation aus dem Live-System (nach dem Partitionieren/Mounten unter `/mnt`):
 
@@ -26,7 +34,7 @@ git clone <repo> /mnt/home/willi/my_nix_config   # Branch `new`
 cd /mnt/home/willi/my_nix_config && git checkout new
 sudo nixos-generate-config --root /mnt --show-hardware-config > hosts/PC/hardware-configuration.nix
 git add hosts/PC/hardware-configuration.nix        # Flakes sehen nur getrackte Dateien
-sudo nixos-install --flake .#homePC
+sudo nixos-install --flake .#homePC   # mit Cache-Optionen, siehe unten
 ```
 
 Danach Besitzer des Repos korrigieren (`chown -R willi:users ~/my_nix_config`), sobald der User existiert.

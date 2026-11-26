@@ -21,6 +21,9 @@
   # amdgpu früh im initrd laden, damit Plymouth auf dem richtigen Output läuft.
   hardware.amdgpu.initrd.enable = true;
 
+  # Keine Swap-Partition: komprimierter Swap im RAM.
+  zramSwap.enable = true;
+
   # Dual-Boot mit Windows (separate Festplatten). Bei reinem NixOS-Betrieb
   # können diese beiden Zeilen entfernt werden.
   boot.loader.grub.useOSProber = true;
