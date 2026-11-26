@@ -12,6 +12,15 @@
 
   networking.hostName = "WillisPC";
 
+  # AMD-GPU: Mesa (inkl. 32-Bit für Steam/Proton). Bewusst hier und nicht in
+  # hardware-configuration.nix, weil die Datei neu generiert wird.
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+  # amdgpu früh im initrd laden, damit Plymouth auf dem richtigen Output läuft.
+  hardware.amdgpu.initrd.enable = true;
+
   # Dual-Boot mit Windows (separate Festplatten). Bei reinem NixOS-Betrieb
   # können diese beiden Zeilen entfernt werden.
   boot.loader.grub.useOSProber = true;

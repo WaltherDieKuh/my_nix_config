@@ -39,14 +39,14 @@
 
   networking = {
     firewall = rec {
-      # Wir öffnen Port 5353 (UDP) für mDNS (Spotify Connect Discovery / Zeroconf)
-      # und TCP/UDP 5000 explizit für den spotifyd Daemon
+      # 5353/UDP: mDNS (Spotify Connect Discovery / Zeroconf)
+      # 57621 TCP/UDP: Spotify-Client, lokale Geräteerkennung im LAN
       allowedTCPPorts = [
-        5000
+        57621
       ];
       allowedUDPPorts = [
         5353
-        5000
+        57621
       ];
       allowedTCPPortRanges = [
         {

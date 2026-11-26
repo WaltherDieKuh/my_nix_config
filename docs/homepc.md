@@ -14,7 +14,22 @@ sudo nixos-generate-config --root /mnt
 
 Danach die neue Datei nach `hosts/PC/hardware-configuration.nix` übernehmen. **Nicht** die alten UUIDs weiterverwenden.
 
-Die NVIDIA-spezifischen Einstellungen wurden bereits aus der Datei entfernt, weil der neue PC eine AMD-GPU bekommt. `hardware.graphics.enable` bleibt für Mesa/AMD relevant.
+Die NVIDIA-spezifischen Einstellungen wurden bereits aus der Datei entfernt, weil der neue PC eine AMD-GPU bekommt. `hardware.graphics` (inkl. `enable32Bit` für Steam/Proton) und `hardware.amdgpu.initrd.enable` stehen in `hosts/PC/homePC.nix`, damit sie beim Überschreiben der Hardware-Datei erhalten bleiben.
+
+Swap: Falls keine Swap-Partition mehr angelegt wird, `zramSwap.enable = true;` in `homePC.nix` ergänzen.
+
+Installation aus dem Live-System (nach dem Partitionieren/Mounten unter `/mnt`):
+
+```bash
+nix-shell -p git
+git clone <repo> /mnt/home/willi/my_nix_config   # Branch `new`
+cd /mnt/home/willi/my_nix_config && git checkout new
+sudo nixos-generate-config --root /mnt --show-hardware-config > hosts/PC/hardware-configuration.nix
+git add hosts/PC/hardware-configuration.nix        # Flakes sehen nur getrackte Dateien
+sudo nixos-install --flake .#homePC
+```
+
+Danach Besitzer des Repos korrigieren (`chown -R willi:users ~/my_nix_config`), sobald der User existiert.
 
 ## 2. Hostname und Flake-Attribut
 
@@ -51,6 +66,14 @@ passwd willi
 ```
 
 Wenn der PC per SSH erreichbar sein soll, den neuen öffentlichen Key in `hosts/serverHome/serverHome.nix` unter `openssh.authorizedKeys.keys` ergänzen. Der alte Key `willi@WillisPC` passt nicht automatisch zu einer Neuinstallation.
+
+### Keys und Logins (nicht deklarativ)
+
+- **SSH-Key zuerst erzeugen** (`ssh-keygen -t ed25519`): `modules/git.nix` signiert jeden Commit mit `~/.ssh/id_ed25519.pub` – ohne Key schlägt jeder Commit fehl. Den Public Key auf GitHub als *Authentication* **und** *Signing* Key eintragen und den alten `willi@WillisPC`-Eintrag in `serverHome.nix` ersetzen.
+- **GPG-Key** vom Laptop importieren (`gpg --export-secret-keys` → `gpg --import`), sonst sind `pass`/Browserpass nicht entschlüsselbar. Password-Store-Repo nach `~/.password-store` klonen.
+- `rclone config` für das Remote `gdrive` – bis dahin startet `rclone-gdrive` alle 10 s neu.
+- Nextcloud-Client anmelden, Thunderbird-Passwörter eingeben.
+- `netbird up` (Arbeit) und `sudo tailscale up` (privat).
 
 ## 6. Monitore / Niri
 
